@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -8,23 +8,29 @@ import {
   Rating,
   Button,
   CardActions,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import { itemApi } from "../../api/itemApi";
 import { reviewApi } from "../../api/reviewApi";
+import { cartApi } from "../../api/cartApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { translations } from "../../utils/translations";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import Loading from "../../components/loading/Loading";
 import NavBar from "../../components/navbar/NavBar";
-import { Link } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
 
 const ItemDetail = () => {
   const { language } = useLanguage();
   const { id } = useParams();
+  const { user } = useAuth();
   const [item, setItem] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [count, setCount] = useState(0);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const fetchItem = async () => {
@@ -33,8 +39,6 @@ const ItemDetail = () => {
         const resItem = await itemApi.getItem(id);
         setItem(resItem.data);
         const resReview = await reviewApi.getReviewByItem(id);
-        console.log("Reviews response:", resReview.data);
-        setReviews(Array.isArray(resReview.data) ? resReview.data : []);
         setReviews(Array.isArray(resReview.data) ? resReview.data : []);
       } catch (err) {
         console.error(err);
@@ -46,17 +50,30 @@ const ItemDetail = () => {
     fetchItem();
   }, [id]);
 
+  const addToCart = () => {
+    setCount( async (prev) => {
+      const newCount = prev + 1;
+      const data = { userId: user.id, itemId: item._id , quantity: newCount };
+      await cartApi.addToCart(data);
+      setOpen(true);
+      return newCount;
+    });
+  };
+
+  const handleClose = (event, reason) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setOpen(false);
+  };
+
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-      <NavBar />
+      <NavBar count={count} />
       {!loading && item ? (
         <Card
-          sx={{
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            boxShadow: "none",
-          }}
+          sx={{ display: "flex", flexDirection: "column", boxShadow: "none" }}
         >
           <CardMedia
             component="img"
@@ -65,9 +82,7 @@ const ItemDetail = () => {
             sx={{ height: 200, objectFit: "cover" }}
           />
           <CardContent sx={{ flexGrow: 1 }}>
-            <Typography variant="h6" gutterBottom>
-              {item.name}
-            </Typography>
+            <Typography variant="h6">{item.name}</Typography>
             <Typography variant="caption" color="text.secondary">
               {item.brand?.name} {" ・ "} {item.category?.name}
             </Typography>
@@ -109,12 +124,12 @@ const ItemDetail = () => {
           <CardActions>
             <Button
               component={Link}
-              to="/"
+              to="/shop"
               variant="contained"
               color="secondary"
               size="small"
             >
-              {translations[language].go_back_home}
+              {translations[language].go_back}
             </Button>
             <Button
               component={Link}
@@ -125,7 +140,12 @@ const ItemDetail = () => {
             >
               {translations[language].write_review}
             </Button>
-            <Button variant="contained" color="primary" size="small">
+            <Button
+              variant="contained"
+              color="primary"
+              size="small"
+              onClick={addToCart}
+            >
               {translations[language].atc}
             </Button>
           </CardActions>
@@ -133,6 +153,16 @@ const ItemDetail = () => {
       ) : (
         <Loading loading={loading} />
       )}
+      <Snackbar open={open} autoHideDuration={3000} onClose={handleClose}>
+        <Alert
+          onClose={handleClose}
+          severity="success"
+          variant="filled"
+          sx={{ width: "100%" }}
+        >
+          {translations[language].atc_alert}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };

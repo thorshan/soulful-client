@@ -263,6 +263,7 @@ const Category = () => {
               <TableCell>
                 <Button
                   variant="outlined"
+                  color="secondary"
                   size="small"
                   sx={{ mr: 1 }}
                   onClick={() => handleEdit(c)}
@@ -270,7 +271,7 @@ const Category = () => {
                   {translations[language].edit}
                 </Button>
                 <Button
-                  variant="outlined"
+                  variant="contained"
                   size="small"
                   color="error"
                   onClick={() => openDeleteModal(c._id)}

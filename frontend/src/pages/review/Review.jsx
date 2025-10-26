@@ -137,7 +137,7 @@ const Review = () => {
       )}
       {!loading && (
         <Box>
-          <Typography variant="h5" mb={2}>
+          <Typography variant="h5" color="primary" mb={2}>
             {translations[language].reviews}
           </Typography>
 
@@ -149,7 +149,7 @@ const Review = () => {
                 <TableCell>{translations[language].review_text}</TableCell>
                 <TableCell>{translations[language].rating}</TableCell>
                 <TableCell>{translations[language].item}</TableCell>
-                <TableCell>{translations[language].user}</TableCell>
+                <TableCell>{translations[language].createdBy}</TableCell>
                 <TableCell>{translations[language].action}</TableCell>
               </TableRow>
             </TableHead>
@@ -164,7 +164,7 @@ const Review = () => {
                   <TableCell>{r.user?.name || "N/A"}</TableCell>
                   <TableCell>
                     <Button
-                      variant="outlined"
+                      variant="contained"
                       size="small"
                       color="error"
                       onClick={() => openDeleteModal(r._id)}

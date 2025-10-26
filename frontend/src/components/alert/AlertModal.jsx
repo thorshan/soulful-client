@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Modal, Box, Alert, Button } from "@mui/material";
 
 const AlertModal = ({ msg, type }) => {
-  const [open, setOpen] = useState(true); // auto open when rendered
+  const [open, setOpen] = useState(true);
 
   const handleClose = () => {
     setOpen(false);

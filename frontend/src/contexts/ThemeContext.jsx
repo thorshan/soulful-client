@@ -17,7 +17,7 @@ export const useColorMode = () => useContext(ColorModeContext);
 
 // Provider
 export const ColorModeProvider = ({ children }) => {
-  // Load saved mode from localStorage (default to 'light')
+  // Load saved mode from localStorage (default to 'light')P
   const [mode, setMode] = useState(() => {
     return localStorage.getItem("themeMode") || "light";
   });
@@ -47,18 +47,18 @@ export const ColorModeProvider = ({ children }) => {
           primary:
             mode === "light"
               ? {
-                  main: "#476EAE",
+                  main: "#f4501e",
                 }
               : {
-                  main: "#6A8ACF",
+                  main: "#ff6f43",
                 },
           secondary:
             mode === "light"
               ? {
-                  main: "#FF714B",
+                  main: "#8d24aa",
                 }
               : {
-                  main: "#CC5736",
+                  main: "#ba68c8",
                 },
           background:
             mode === "light"
@@ -74,28 +74,42 @@ export const ColorModeProvider = ({ children }) => {
           text:
             mode === "light"
               ? {
-                  primary: "#333333",
-                  secondary: "#555555",
+                  primary: "#212121",
                 }
-              : {
-                  primary: "#ffffff",
-                  secondary: "#cccccc",
+                : {
+                  primary: "#eceff1",
                 },
         },
         typography: {
           fontFamily: '"Noto Sans JP", "Roboto", "Arial", sans-serif',
-          h1: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          h2: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          h3: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          h4: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          h5: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          h6: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          button: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          body1: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          body2: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          subtitle1: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          subtitle2: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
-          caption: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif' },
+          h1: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          h2: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif',textTransform: "none", },
+          h3: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          h4: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          h5: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          h6: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          button: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          body1: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          body2: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          subtitle1: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          subtitle2: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+          caption: { fontFamily: '"Noto Sans JP", "Roboto", sans-serif', textTransform: "none", },
+        },
+        components: {
+          MuiButton: {
+            styleOverrides: {
+              root: {
+                textTransform: "none", 
+              },
+            },
+          },
+          MuiTab: {
+            styleOverrides: {
+              root: {
+                textTransform: "none", 
+              },
+            },
+          },
         },
       }),
     [mode]

@@ -7,6 +7,12 @@ import ProtectedRoute from "./ProtectedRoute";
 // Home
 import Home from "../pages/Home";
 import ItemDetail from "../pages/Items/ItemDetail";
+import Cart from "../pages/cart/Cart";
+import Shop from "../pages/shop/Shop";
+import Privacy from "../pages/regulations/Privacy";
+import Terms from "../pages/regulations/Terms";
+import About from "../pages/home/About";
+import Contact from "../pages/home/Contact";
 
 // Auth
 import Login from "../pages/auth/Login";
@@ -32,7 +38,20 @@ const AppRoutes = () => {
     <Routes>
       {/* Home page */}
       <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/terms-and-conditions" element={<Terms />} />
+      <Route path="/policy" element={<Privacy />} />
+      <Route path="/shop" element={<Shop />} />
       <Route path="/:id/detail" element={<ItemDetail />} />
+      <Route
+        path="/:id/cart"
+        element={
+          <ProtectedRoute roles={[ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER]}>
+            <Cart />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/:id/write-review"
         element={

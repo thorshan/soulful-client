@@ -3,7 +3,6 @@ import AppRoutes from "./routes/AppRoutes";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ColorModeProvider } from "./contexts/ThemeContext";
 
-
 function App() {
   return (
     <AuthProvider>

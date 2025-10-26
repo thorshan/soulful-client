@@ -227,7 +227,7 @@ const Item = () => {
           <Button
             size="small"
             variant="contained"
-            color="success"
+            color="secondary"
             sx={{ mb: 2 }}
             onClick={fetchItems}
           >
@@ -531,6 +531,7 @@ const Item = () => {
               <TableCell>
                 <Button
                   variant="outlined"
+                  color="secondary"
                   size="small"
                   sx={{ mr: 1 }}
                   onClick={() => handleEdit(i)}
@@ -538,7 +539,7 @@ const Item = () => {
                   {translations[language].edit}
                 </Button>
                 <Button
-                  variant="outlined"
+                  variant="contained"
                   size="small"
                   color="error"
                   onClick={() => openDeleteModal(i._id)}

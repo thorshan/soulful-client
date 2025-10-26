@@ -145,7 +145,7 @@ const Users = () => {
           <Button
             size="small"
             variant="contained"
-            color="success"
+            color="secondary"
             sx={{ mb: 2 }}
             onClick={fetchUsers}
           >
@@ -353,13 +353,14 @@ const Users = () => {
                 <Button
                   variant="outlined"
                   size="small"
+                  color="secondary"
                   sx={{ mr: 1 }}
                   onClick={() => handleEdit(u)}
                 >
                   {translations[language].edit}
                 </Button>
                 <Button
-                  variant="outlined"
+                  variant="contained"
                   size="small"
                   color="error"
                   onClick={() => openDeleteModal(u._id)}

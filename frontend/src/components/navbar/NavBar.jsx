@@ -35,9 +35,9 @@ import { translations } from "../../utils/translations";
 import { useColorMode } from "../../contexts/ThemeContext";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 import { useTheme } from "@mui/material/styles";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
-function ElevationScroll(props) {
+function ElevationScroll({ ...props }) {
   const { children, window } = props;
   const trigger = useScrollTrigger({
     disableHysteresis: true,
@@ -55,7 +55,8 @@ ElevationScroll.propTypes = {
   window: PropTypes.func,
 };
 
-const NavBar = (props) => {
+const NavBar = ({props, count}) => {
+  const { id } = useParams();
   const { user, isAuthenticated, logout } = useAuth();
   const { language } = useLanguage();
   const { toggleColorMode } = useColorMode();
@@ -66,7 +67,7 @@ const NavBar = (props) => {
     { label: translations[language].about, path: "/about" },
     { label: translations[language].contact, path: "/contact" },
   ];
-
+  
   const settings = [
     {
       label: translations[language].profile,
@@ -97,21 +98,18 @@ const NavBar = (props) => {
   // Drawer content (for mobile)
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center", p: 2 }}>
-      <Typography variant="h6" sx={{ my: 2, color: "primary.main" }}>
-        Velora
-      </Typography>
       <List>
         {navItems.map((item) => (
-          <ListItem key={item.label} >
+          <ListItem key={item.label}>
             <ListItemButton
               href={item.path}
               sx={{
                 textAlign: "center",
-                color: theme.palette.primary.main, // text color
+                color: theme.palette.primary.main,
                 borderRadius: 2,
                 "&:hover": {
-                  bgcolor: theme.palette.primary.light, // hover background
-                  color: theme.palette.primary.contrastText, // text becomes readable on hover
+                  bgcolor: theme.palette.primary.light,
+                  color: theme.palette.primary.contrastText,
                 },
               }}
             >
@@ -186,8 +184,12 @@ const NavBar = (props) => {
                   <Brightness4 />
                 )}
               </IconButton>
-              <Badge badgeContent={2} color="secondary">
-                <IconButton href="/cart" color="primary">
+              <Badge badgeContent={count} color="secondary">
+                <IconButton
+                  component={Link}
+                  to={`/${id}/cart`}
+                  color="primary"
+                >
                   <ShoppingCart />
                 </IconButton>
               </Badge>
@@ -241,7 +243,6 @@ const NavBar = (props) => {
                   {settings.map((setting) => (
                     <MenuItem key={setting.label} onClick={handleCloseUserMenu}>
                       <Button
-                        
                         startIcon={setting.icon}
                         component={
                           setting.path && setting.path !== "/logout"
