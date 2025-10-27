@@ -36,6 +36,7 @@ import { useColorMode } from "../../contexts/ThemeContext";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 import { useTheme } from "@mui/material/styles";
 import { Link, useParams } from "react-router-dom";
+import { ROLES } from "../../utils/constants";
 
 function ElevationScroll({ ...props }) {
   const { children, window } = props;
@@ -55,7 +56,7 @@ ElevationScroll.propTypes = {
   window: PropTypes.func,
 };
 
-const NavBar = ({props, count}) => {
+const NavBar = ({ props, count }) => {
   const { id } = useParams();
   const { user, isAuthenticated, logout } = useAuth();
   const { language } = useLanguage();
@@ -67,22 +68,25 @@ const NavBar = ({props, count}) => {
     { label: translations[language].about, path: "/about" },
     { label: translations[language].contact, path: "/contact" },
   ];
-  
+
   const settings = [
     {
       label: translations[language].profile,
-      path: "/auth/profile",
+      path: `/${user.name}/profile`,
       icon: <People color="primary" />,
+      roles: [ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER],
     },
     {
       label: translations[language].dashboard,
       path: "/auth/dashboard",
       icon: <Dashboard color="primary" />,
+      roles: [ROLES.ADMIN, ROLES.MODERATOR],
     },
     {
       label: translations[language].logout,
       path: "/logout",
       icon: <Logout color="primary" />,
+      roles: [ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER],
     },
   ];
 
@@ -187,7 +191,7 @@ const NavBar = ({props, count}) => {
               <Badge badgeContent={count} color="secondary">
                 <IconButton
                   component={Link}
-                  to={`/${id}/cart`}
+                  to={`/${user.id}/cart`}
                   color="primary"
                 >
                   <ShoppingCart />
@@ -240,35 +244,40 @@ const NavBar = ({props, count}) => {
                   open={Boolean(anchorElUser)}
                   onClose={handleCloseUserMenu}
                 >
-                  {settings.map((setting) => (
-                    <MenuItem key={setting.label} onClick={handleCloseUserMenu}>
-                      <Button
-                        startIcon={setting.icon}
-                        component={
-                          setting.path && setting.path !== "/logout"
-                            ? Link
-                            : "button"
-                        }
-                        to={
-                          setting.path && setting.path !== "/logout"
-                            ? setting.path
-                            : undefined
-                        }
-                        onClick={
-                          setting.path === "/logout" ? logout : undefined
-                        }
-                        sx={{
-                          textTransform: "none",
-                          color: "text.primary",
-                          justifyContent: "flex-start",
-                          mb: 0.5,
-                        }}
-                        fullWidth
+                  {settings
+                    .filter((i) => i.roles.includes(user.role))
+                    .map((setting) => (
+                      <MenuItem
+                        key={setting.label}
+                        onClick={handleCloseUserMenu}
                       >
-                        {setting.label}
-                      </Button>
-                    </MenuItem>
-                  ))}
+                        <Button
+                          startIcon={setting.icon}
+                          component={
+                            setting.path && setting.path !== "/logout"
+                              ? Link
+                              : "button"
+                          }
+                          to={
+                            setting.path && setting.path !== "/logout"
+                              ? setting.path
+                              : undefined
+                          }
+                          onClick={
+                            setting.path === "/logout" ? logout : undefined
+                          }
+                          sx={{
+                            textTransform: "none",
+                            color: "text.primary",
+                            justifyContent: "flex-start",
+                            mb: 0.5,
+                          }}
+                          fullWidth
+                        >
+                          {setting.label}
+                        </Button>
+                      </MenuItem>
+                    ))}
                 </Menu>
               </>
             )}

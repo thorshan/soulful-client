@@ -20,6 +20,9 @@ import { useParams, Link } from "react-router-dom";
 import Loading from "../../components/loading/Loading";
 import NavBar from "../../components/navbar/NavBar";
 import { useAuth } from "../../contexts/AuthContext";
+import { Home, Inventory, Store } from "@mui/icons-material";
+import BreadCrumbs from "../../components/breadcrumbs/BreadCrumbs";
+import { promotionApi } from "../../api/promotionApi";
 
 const ItemDetail = () => {
   const { language } = useLanguage();
@@ -27,6 +30,7 @@ const ItemDetail = () => {
   const { user } = useAuth();
   const [item, setItem] = useState(null);
   const [reviews, setReviews] = useState([]);
+  const [promotion, setPromotion] = useState([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [count, setCount] = useState(0);
@@ -40,6 +44,10 @@ const ItemDetail = () => {
         setItem(resItem.data);
         const resReview = await reviewApi.getReviewByItem(id);
         setReviews(Array.isArray(resReview.data) ? resReview.data : []);
+        const resPromo = await promotionApi.getPromotionByItem(id);
+        setPromotion(
+          Array.isArray(resPromo.data) ? resPromo.data[0] : resPromo.data
+        );
       } catch (err) {
         console.error(err);
         setMessage("Error fetching data: " + err.message);
@@ -51,9 +59,9 @@ const ItemDetail = () => {
   }, [id]);
 
   const addToCart = () => {
-    setCount( async (prev) => {
+    setCount(async (prev) => {
       const newCount = prev + 1;
-      const data = { userId: user.id, itemId: item._id , quantity: newCount };
+      const data = { userId: user.id, itemId: item._id, quantity: newCount };
       await cartApi.addToCart(data);
       setOpen(true);
       return newCount;
@@ -71,6 +79,19 @@ const ItemDetail = () => {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <NavBar count={count} />
+      <Box p={3}>
+        <BreadCrumbs
+          items={[
+            { icon: <Home />, path: "/", name: "Home" },
+            { icon: <Store />, path: "/shop", name: "Shop" },
+            {
+              icon: <Inventory />,
+              path: window.location.href,
+              name: item?.name,
+            },
+          ]}
+        />
+      </Box>
       {!loading && item ? (
         <Card
           sx={{ display: "flex", flexDirection: "column", boxShadow: "none" }}
@@ -86,9 +107,34 @@ const ItemDetail = () => {
             <Typography variant="caption" color="text.secondary">
               {item.brand?.name} {" ・ "} {item.category?.name}
             </Typography>
-            <Typography color="primary" sx={{ mt: 1 }}>
-              {translations[language].mmk} {" ・ "} {item.price}
-            </Typography>
+            <Box sx={{ mt: 1 }}>
+              {promotion ? (
+                <>
+                  <Typography
+                    color="text.secondary"
+                    sx={{
+                      textDecoration: "line-through",
+                      opacity: 0.7,
+                    }}
+                  >
+                    {translations[language].mmk} {" ・ "}
+                    {item.price.toLocaleString()}
+                  </Typography>
+                  <Typography color="error.main" sx={{ fontWeight: "bold" }}>
+                    {translations[language].mmk} {" ・ "}
+                    {(
+                      item.price -
+                      (item.price * promotion.discount) / 100
+                    ).toLocaleString()}
+                  </Typography>
+                </>
+              ) : (
+                <Typography color="primary" sx={{ fontWeight: "bold" }}>
+                  {translations[language].mmk} {" ・ "}
+                  {item.price.toLocaleString()}
+                </Typography>
+              )}
+            </Box>
             <Typography fontWeight={"bold"} sx={{ mt: 2 }} variant="h5">
               {translations[language].description}
             </Typography>

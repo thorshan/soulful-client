@@ -32,6 +32,7 @@ import Item from "../pages/Items/Item";
 import Review from "../pages/review/Review";
 import Promotion from "../pages/promotion/Promotion";
 import WriteReview from "../pages/review/WriteReview";
+import Profile from "../pages/user/Profile";
 
 const AppRoutes = () => {
   return (
@@ -57,6 +58,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute roles={[ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER]}>
             <WriteReview />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/:id/profile"
+        element={
+          <ProtectedRoute roles={[ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER]}>
+            <Profile />
           </ProtectedRoute>
         }
       />

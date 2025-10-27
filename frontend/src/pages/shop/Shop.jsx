@@ -315,9 +315,6 @@ const Home = () => {
             >
               {filteredItems.map((item) => {
                 const promo = getPromo(item._id);
-                console.log(promo);
-                console.log(promo?.discount ?? 0);
-                
                 const avgRating = getAverageRating(item._id);
                 const reviewCount = reviews.filter(
                   (r) => String(r.item?._id || r.item) === String(item._id)
