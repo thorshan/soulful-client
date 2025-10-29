@@ -346,7 +346,7 @@ const Cart = () => {
         >
           {translations[language].continue_shopping}
         </Button>
-        <Button variant="contained" color="primary" size="large" sx={{ px: 4 }}>
+        <Button variant="contained" color="primary" size="large" sx={{ px: 4 }} href={`/${userId}/checkout`} >
           {translations[language].to_checkout}
         </Button>
       </Stack>

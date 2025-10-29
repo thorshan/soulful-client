@@ -35,7 +35,7 @@ import { translations } from "../../utils/translations";
 import { useColorMode } from "../../contexts/ThemeContext";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 import { useTheme } from "@mui/material/styles";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ROLES } from "../../utils/constants";
 
 function ElevationScroll({ ...props }) {
@@ -57,7 +57,6 @@ ElevationScroll.propTypes = {
 };
 
 const NavBar = ({ props, count }) => {
-  const { id } = useParams();
   const { user, isAuthenticated, logout } = useAuth();
   const { language } = useLanguage();
   const { toggleColorMode } = useColorMode();
@@ -72,7 +71,7 @@ const NavBar = ({ props, count }) => {
   const settings = [
     {
       label: translations[language].profile,
-      path: `/${user.name}/profile`,
+      path: `/${user?.id}/profile`,
       icon: <People color="primary" />,
       roles: [ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER],
     },
@@ -191,7 +190,7 @@ const NavBar = ({ props, count }) => {
               <Badge badgeContent={count} color="secondary">
                 <IconButton
                   component={Link}
-                  to={`/${user.id}/cart`}
+                  to={`/${user?.id}/cart`}
                   color="primary"
                 >
                   <ShoppingCart />
@@ -245,7 +244,7 @@ const NavBar = ({ props, count }) => {
                   onClose={handleCloseUserMenu}
                 >
                   {settings
-                    .filter((i) => i.roles.includes(user.role))
+                    .filter((i) => i.roles.includes(user?.role))
                     .map((setting) => (
                       <MenuItem
                         key={setting.label}

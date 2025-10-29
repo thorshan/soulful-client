@@ -6,13 +6,14 @@ import {
   Inventory as ItemIcon,
   Reviews as ReviewIcon,
 } from "@mui/icons-material";
-import { useLanguage } from "../contexts/LanguageContext";
-import { translations } from "../utils/translations";
+import { useLanguage } from "../../contexts/LanguageContext";
+import { translations } from "../../utils/translations";
 
 // API
-import { userApi } from "../api/userApi";
-import { brandApi } from "../api/brandApi";
-import { itemApi } from "../api/itemApi";
+import { userApi } from "../../api/userApi";
+import { brandApi } from "../../api/brandApi";
+import { itemApi } from "../../api/itemApi";
+import { reviewApi } from "../../api/reviewApi";
 
 // Chart + Date
 import { LineChart } from "@mui/x-charts/LineChart";
@@ -24,9 +25,12 @@ const Dashboard = () => {
   const [users, setUsers] = useState([]);
   const [brands, setBrands] = useState([]);
   const [items, setItems] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [weeklyItemData, setWeeklyItemData] = useState([]);
   const [weeklyBrandData, setWeeklyBrandData] = useState([]);
   const [weeklyUserData, setWeeklyUserData] = useState([]);
+  const [weeklyReviewData, setWeeklyReviewData] = useState([]);
+
   const days = [
     translations[language]._mon,
     translations[language]._tue,
@@ -135,9 +139,41 @@ const Dashboard = () => {
       }
     };
 
+    const fetchAllReviews = async () => {
+      try {
+        const res = await reviewApi.getAllReviews();
+        setReviews(res.data);
+        const today = dayjs();
+        const startOfWeek = today.startOf("week").add(1, "day");
+        const endOfWeek = startOfWeek.add(6, "day");
+
+        const counts = Array(7).fill(0);
+
+        reviews.forEach((review) => {
+          if (!review.createdAt) return;
+          const createdAt = dayjs(review.createdAt);
+
+          if (
+            createdAt.isAfter(startOfWeek.subtract(1, "day")) &&
+            createdAt.isBefore(endOfWeek.add(1, "day"))
+          ) {
+            const dayIndex = createdAt.day();
+            // Shift so Monday = 0
+            const adjustedIndex = (dayIndex + 6) % 7;
+            counts[adjustedIndex]++;
+          }
+        });
+
+        setWeeklyReviewData(counts);
+      } catch (err) {
+        console.error("Error fetching review:", err);
+      }
+    }
+
     fetchAllItems();
     fetchAllUsers();
     fetchAllBrands();
+    fetchAllReviews();
   }, []);
 
   return (
@@ -188,9 +224,9 @@ const Dashboard = () => {
         <StatCard
           icon={<ReviewIcon color="primary" />}
           title={translations[language].reviews}
-          value={250}
+          value={reviews.length}
           days={days}
-          data={weeklyItemData}
+          data={weeklyReviewData}
         />
       </Box>
 

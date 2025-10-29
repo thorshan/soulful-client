@@ -8,6 +8,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Home from "../pages/Home";
 import ItemDetail from "../pages/Items/ItemDetail";
 import Cart from "../pages/cart/Cart";
+import Checkout from "../pages/cart/Checkout";
 import Shop from "../pages/shop/Shop";
 import Privacy from "../pages/regulations/Privacy";
 import Terms from "../pages/regulations/Terms";
@@ -23,8 +24,8 @@ import NotFound from "../pages/errors/NotFound";
 import Forbidden from "../pages/errors/Forbidden";
 
 // Admin
-import Dashboard from "../pages/Dashboard";
-import DashboardLayout from "../pages/DashboardLayout";
+import Dashboard from "../pages/dashboard/Dashboard";
+import DashboardLayout from "../pages/dashboard/DashboardLayout";
 import User from "../pages/user/User";
 import Brand from "../pages/brand/Brand";
 import Category from "../pages/category/Category";
@@ -33,6 +34,7 @@ import Review from "../pages/review/Review";
 import Promotion from "../pages/promotion/Promotion";
 import WriteReview from "../pages/review/WriteReview";
 import Profile from "../pages/user/Profile";
+import Order from "../pages/user/Order";
 
 const AppRoutes = () => {
   return (
@@ -50,6 +52,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute roles={[ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER]}>
             <Cart />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/:id/checkout"
+        element={
+          <ProtectedRoute roles={[ROLES.ADMIN, ROLES.MODERATOR, ROLES.USER]}>
+            <Checkout />
           </ProtectedRoute>
         }
       />
@@ -139,6 +149,15 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute roles={[ROLES.ADMIN]}>
               <Promotion />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/auth/orders"
+          element={
+            <ProtectedRoute roles={[ROLES.ADMIN, ROLES.MODERATOR]}>
+              <Order />
             </ProtectedRoute>
           }
         />

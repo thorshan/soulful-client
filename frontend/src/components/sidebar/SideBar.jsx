@@ -24,6 +24,7 @@ import {
   Inventory as StorefrontIcon,
   Reviews as ReviewIcon,
   LocalActivity as ActivityIcon,
+  DeliveryDining,
 } from "@mui/icons-material";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { translations } from "../../utils/translations";
@@ -77,6 +78,12 @@ const SideBar = () => {
       icon: <ActivityIcon />,
       path: "/auth/promotions",
       roles: [ROLES.ADMIN],
+    },
+    {
+      text: translations[language].orders,
+      icon: <DeliveryDining />,
+      path: "/auth/orders",
+      roles: [ROLES.ADMIN, ROLES.MODERATOR],
     },
   ];
 

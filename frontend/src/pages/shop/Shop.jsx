@@ -390,18 +390,19 @@ const Home = () => {
                                   opacity: 0.7,
                                 }}
                               >
-                                {translations[language].mmk} {" ・ "}
                                 {item.price.toLocaleString()}
+                                {" "}
+                                {translations[language].mmk}
                               </Typography>
                               <Typography
                                 color="error.main"
                                 sx={{ fontWeight: "bold" }}
                               >
-                                {translations[language].mmk} {" ・ "}
                                 {(
                                   item.price -
                                   (item.price * promo.discount) / 100
-                                ).toLocaleString()}
+                                ).toLocaleString()} {" "}{translations[language].mmk}
+                                
                               </Typography>
                             </>
                           ) : (
@@ -409,8 +410,8 @@ const Home = () => {
                               color="primary"
                               sx={{ fontWeight: "bold" }}
                             >
-                              {translations[language].mmk} {" ・ "}
-                              {item.price.toLocaleString()}
+                              {item.price.toLocaleString()}{" "}{translations[language].mmk}
+                              
                             </Typography>
                           )}
                         </Box>

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -32,7 +32,6 @@ const ItemDetail = () => {
   const [reviews, setReviews] = useState([]);
   const [promotion, setPromotion] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
   const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -50,7 +49,6 @@ const ItemDetail = () => {
         );
       } catch (err) {
         console.error(err);
-        setMessage("Error fetching data: " + err.message);
       } finally {
         setLoading(false);
       }

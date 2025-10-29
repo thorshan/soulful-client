@@ -170,8 +170,7 @@ const Home = () => {
                                 {item.category?.name}
                               </Typography>
                               <Typography color="primary" sx={{ mt: 1 }}>
-                                {translations[language].mmk} {" ・ "}{" "}
-                                {item.price}
+                                {item.price}{" "}{translations[language].mmk}
                               </Typography>
 
                               {avgRating > 0 ? (

@@ -1,9 +1,9 @@
 import React from "react";
 import { Box, CssBaseline, Toolbar } from "@mui/material";
 import { Outlet } from "react-router-dom";
-import AppBarTop from "../components/navbar/AppBarTop";
-import SideBar from "../components/sidebar/SideBar";
-import Footer from "../components/footer/Footer";
+import AppBarTop from "../../components/navbar/AppBarTop";
+import SideBar from "../../components/sidebar/SideBar";
+import Footer from "../../components/footer/Footer";
 
 export default function DashboardLayout() {
   return (
